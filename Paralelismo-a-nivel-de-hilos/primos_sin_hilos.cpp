@@ -8,7 +8,8 @@ using namespace std;
 
 void verificar_primo(long long int numero, bool &es_primo){
     es_primo = true;
-    for (long long int i = 2; i <= sqrt(numero); i++){
+    long long int limite = sqrt(numero);
+    for (long long int i = 2; i <= limite; i++){
         if (numero % i == 0){
             es_primo = false;
             return;
@@ -20,16 +21,17 @@ void verificar_primo(long long int numero, bool &es_primo){
 int main(){
     // Variable para almacenar un número n.
     long long int n;
+    long long int num_min_n= pow(10,7);
 
     do{ 
-        cout << "Ingrese un número n para registrar los números primos: " ;
+        cout << "Ingrese un numero n para registrar los numeros primos: " ;
         cin >> n;
 
-        if (n < 1){
-            cout << "El número ingresado debe ser mayor a 1";
+        if (n < num_min_n){
+            cout << "El numero ingresado debe ser mayor a 10^7." << endl;
         }
 
-    } while (n < 2);
+    } while (n < num_min_n);
 
     // Vector para almacenar los números primos
     vector<long long int> vec_primos;
