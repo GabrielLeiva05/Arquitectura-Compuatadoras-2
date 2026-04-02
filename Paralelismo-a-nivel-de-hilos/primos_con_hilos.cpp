@@ -10,7 +10,8 @@ using namespace std;
 
 bool verificar_primo(long long int numero){
     bool es_primo = true;
-    for (long long int i = 2; i <= sqrt(numero); i++){
+    long long int limite = sqrt(numero);
+    for (long long int i = 2; i <= limite; i++){
         if (numero % i == 0){
             es_primo = false;
             return es_primo;
@@ -31,7 +32,8 @@ void procesar_bloque(long long int inicio, long long int fin, vector<long long i
 }
 
 int main(){
-    int hilos = 4;
+    int hilos;
+    long long int num_min_n= pow(10,7);
     vector<thread> vec_hilos;
     mutex mtx;
 
@@ -39,14 +41,23 @@ int main(){
     long long int n;
 
     do{ 
-        cout << "Ingrese un número n para registrar los números primos: " ;
+        cout << "Ingrese un numero n para registrar los numeros primos: " ;
         cin >> n;
 
-        if (n < 1){
-            cout << "El número ingresado debe ser mayor a 1";
+        if (n < num_min_n){
+            cout << "El numero ingresado debe ser mayor a 10^7" << endl;
         }
 
-    } while (n < 2);
+    } while (n < num_min_n);
+
+    // Pedimos la cantidad de hilos que se desean usar.
+    do {
+        cout << "Ingrese la cantidad de hilos (numero positivo): ";
+        cin >> hilos;
+        if (hilos <= 0) {
+            cout << "El numero de hilos debe ser positivo.";
+        }
+    } while (hilos <= 0);
 
     long long int bloque = (n - 2)/hilos;
 
