@@ -48,7 +48,7 @@ void mostrarEsquinas(vector<float> &matriz, string nombreM, long n){
 }
 
 int main(){
-    int hilos = 4;
+    int hilos;
     // Pedimos el valor n para las matrices A y B.
     long n;
     do {
@@ -57,7 +57,15 @@ int main(){
         if (n <= 0) {
             cout << "Ingrese un valor n valido." << endl;
         }
-    } while (n <= 0); 
+    } while (n <= 0);
+    // Pedimos la cantidad de hilos que se desean usar.
+    do {
+        cout << "Ingrese la cantidad de hilos (numero positivo): ";
+        cin >> hilos;
+        if (hilos <= 0) {
+            cout << "El numero de hilos debe ser positivo.";
+        }
+    } while (hilos <= 0);
 
     // Creamos la matriz con un vector dinámico. Se accede a M[i][j] como M(i * columnas + j)
     vector<float> matrizA(n*n);
