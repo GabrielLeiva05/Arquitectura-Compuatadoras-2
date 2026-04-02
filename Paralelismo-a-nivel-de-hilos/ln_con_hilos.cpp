@@ -12,7 +12,7 @@ void ln(long double x, long long inicio, long long fin, long double &resultado) 
     long double suma = 0.0;
 
     for (long long i = inicio; i <= fin; i++){
-        suma += pow(y, 2*i - 1) / 2*i - 1;
+        suma += pow(y, 2*i - 1) / (2*i - 1);
     }
 
     // Cada hilo escribe directamente su resultado parcial en resultado.
@@ -70,7 +70,7 @@ int main(){
     // Calculamos el ln total sumando las partes parciales de cada hilo.
     long double resultado = 0.0;
     for (int i = 0; i < hilos; i++){
-        resultado = resultados[i];
+        resultado += resultados[i];
     }
 
     resultado *= 2;
