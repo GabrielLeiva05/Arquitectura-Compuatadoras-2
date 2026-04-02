@@ -21,7 +21,7 @@ void inicializarMatrices(vector<float> &A, vector<float> &B, long n){
     }
 }
 
-void multiplicarMatrices(vector<float> &A, vector<float> &B, vector<float> &C, long n, long &inicio_bloque, long &fin_bloque){
+void multiplicarMatrices(vector<float> &A, vector<float> &B, vector<float> &C, long n, long inicio_bloque, long fin_bloque){
     for (long i = inicio_bloque; i < fin_bloque; i++){
         for (long k = 0; k < n; k++){
             for (long j = 0; j < n; j++){
@@ -72,7 +72,7 @@ int main(){
     vector<thread> vec_hilos_multiplicacion;
     vector<thread> vec_hilos_sumatoria;
     // Vector que guarda las sumas parciales de los hilos
-    vector<double> sumas_parciales;
+    vector<double> sumas_parciales(hilos, 0.0);
 
     for (int i = 0; i < hilos; i++){
         long inicio_bloque = 0 + i*bloque;
@@ -89,14 +89,18 @@ int main(){
         long inicio_bloque = 0 + i*bloque;
         long fin_bloque = (i == hilos - 1) ? n : inicio_bloque + bloque;
 
-        vec_hilos_sumatoria.emplace_back(sumatoriaMatriz, ref(matrizResultado), ref(sumas_parciales), n, inicio_bloque, fin_bloque);
+        vec_hilos_sumatoria.emplace_back(sumatoriaMatriz, ref(matrizResultado), ref(sumas_parciales[i]), n, inicio_bloque, fin_bloque);
     }
 
     for (auto &t : vec_hilos_sumatoria) {
         t.join();
     }
 
+    //Sumo las sumatorias parciales de cada hilo
     double sumatoria = 0;
+    for (int i = 0; i < hilos; i++){
+        sumatoria += sumas_parciales[i];
+    }
 
     auto fin_tiempo = chrono::high_resolution_clock::now();
 
@@ -104,9 +108,11 @@ int main(){
     mostrarEsquinas(ref(matrizB), "Matriz B",n);
     mostrarEsquinas(ref(matrizResultado), "Matriz Resultado",n);
 
+    cout << "\nSumatoria Total = " << sumatoria << endl;
+
     chrono::duration<double> tiempo_ejecucion = fin_tiempo - inicio_tiempo;
 
-    cout << "Tiempo de ejecucion = " << tiempo_ejecucion.count() << endl;
+    cout << "\nTiempo de ejecucion = " << tiempo_ejecucion.count() << endl;
 
     return 0;
 }
