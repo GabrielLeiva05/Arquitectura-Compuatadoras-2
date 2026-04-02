@@ -75,9 +75,11 @@ int main(){
     mostrarEsquinas(ref(matrizB), "Matriz B",n);
     mostrarEsquinas(ref(matrizResultado), "Matriz Resultado",n);
 
+    cout << "\nSumatoria Total = " << sumatoria << endl;
+
     chrono::duration<double> tiempo_ejecucion = fin_tiempo - inicio_tiempo;
 
-    cout << "Tiempo de ejecucion = " << tiempo_ejecucion.count() << endl;
+    cout << "\nTiempo de ejecucion = " << tiempo_ejecucion.count() << endl;
 
     return 0;
 }
