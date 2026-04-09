@@ -29,28 +29,16 @@ vector<string> leer_patrones(string ruta_patrones) {
     return vec_patrones;
 }
 
-void contar_ocurrencias(string patron, string ruta_texto, int indice ,vector<long> &resultados){
-    ifstream archivo;
-    string linea;
-    archivo.open(ruta_texto);
-    long ocurrencias;
-    long posicion_ocurrencia;
-    string texto;
-    
-    if (archivo.is_open()){
-        getline(archivo, texto);
-        ocurrencias = 0;
-        posicion_ocurrencia = texto.find(patron, 0);
-        // npos indica que ya no encontró más ocurrencias del patrón.
-        while (posicion_ocurrencia != string::npos){
-            ocurrencias++;
-            posicion_ocurrencia = texto.find(patron, posicion_ocurrencia + 1);
-        }
-        // Si el patron no está en el diccionario lo crea, sino actualiza el valor.
-        resultados[indice] = ocurrencias;
-        }
-    
-    archivo.close();
+void contar_ocurrencias(const string& patron, const string& texto, int indice, vector<long> &resultados){
+    long ocurrencias = 0;
+    size_t posicion_ocurrencia = texto.find(patron, 0);
+
+    while (posicion_ocurrencia != string::npos){
+        ocurrencias++;
+        posicion_ocurrencia = texto.find(patron, posicion_ocurrencia + 1);
+    }
+
+    resultados[indice] = ocurrencias;
 }
 
 int main(){
@@ -76,6 +64,11 @@ int main(){
         }
     } while (!fs::exists(ruta_texto));
 
+    ifstream archivo_texto(ruta_texto);
+    string texto((istreambuf_iterator<char>(archivo_texto)),
+                istreambuf_iterator<char>());
+    archivo_texto.close();
+
     auto tiempo_inicio = chrono::high_resolution_clock::now();
     
     // Creación de hilos
@@ -83,7 +76,7 @@ int main(){
     vector<thread> vec_hilos;
     vector<long> resultados(32);
     for (int i = 0; i < cant_hilos; i++){
-        vec_hilos.emplace_back(contar_ocurrencias, patrones[i], ruta_texto, i,ref(resultados));
+        vec_hilos.emplace_back(contar_ocurrencias, patrones[i], cref(texto), i,ref(resultados));
     }
 
     // Bucle para que haya sincronización entre hilos
