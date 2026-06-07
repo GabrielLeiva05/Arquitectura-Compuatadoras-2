@@ -87,7 +87,7 @@ int main(){
 
     MPI_Bcast(&ruta_patrones[0], len, MPI_CHAR, 0, MPI_COMM_WORLD); // el rank 0 manda la dir de memoria inicial del contenido a los demas
 
-    // Cada proceso leerá los patrones
+    // Cada proceso leera los patrones
     vector<string> patrones = leer_patrones(ruta_patrones);
     
     // Se asigna un patron a cada proceso
@@ -145,7 +145,6 @@ int main(){
             cout << "Patron " << i << " -> "<< resultados_global[i] << endl;
         }
     }
-
 
     double tiempo_ejecucion = tiempo_fin - tiempo_inicio;
 
